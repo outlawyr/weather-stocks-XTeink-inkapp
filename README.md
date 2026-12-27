@@ -15,7 +15,7 @@ The app goes online around 6 AM, 1 PM and 8 PM. If a download fails, it tries ag
 
 ## Install
 
-1. Download `weather-market.xtapp0.4.0` from the [Releases](../../releases) page. If Windows saves it as `.bin`, rename it back to `weather-market.xtapp`.
+1. Download `weather-market0.4.0.xtapp` from the [Releases](../../releases) page. If Windows saves it as `.bin`, rename it back to `weather-market0.4.0.xtapp`.
 2. Get the reader's microSD card onto your computer, either way:
    - **USB:** connect the reader with a USB cable and put it in USB mode.
    - **Card reader:** turn off the reader, take out the microSD card and put it in a card reader on your computer.
