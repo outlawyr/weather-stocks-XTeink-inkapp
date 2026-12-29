@@ -59,8 +59,8 @@ The app has no built-in location. You tell it where you are with a small text fi
    Temperatures are in °F and wind in mph. For °C and km/h, add a second line with just `C`.
 
 2. Save the file as `location.txt`.
-3. With the card on your computer, open `XTApps/wxmarket/files`. You'll see `wx.txt` there once the app has run once.
-4. Put `location.txt` in that folder, next to `wx.txt`.
+3. With the card on your computer, open `XTApps/wxmarket/files`. If you don't see that folder, open the app once first. If it's still missing, create it.
+4. Put `location.txt` in that folder.
 5. Eject the card, put it back in the reader if you took it out, open the app with Wi-Fi turned on and press **OK** to update.
 
 If the town name finds the wrong place, use latitude and longitude instead. You can copy them from a map site: in Google Maps, right-click the spot and click the numbers at the top of the menu.
@@ -72,7 +72,7 @@ Without a key, the weather still works but the chart won't load.
 1. Sign up or log in at [fredaccount.stlouisfed.org](https://fredaccount.stlouisfed.org) and request a key on the **API Keys** page. It's free.
 2. Open Notepad, paste in only the key, and save the file as `fredkey.txt`.
 3. With the card on your computer, open `XTApps/wxmarket/files`.
-4. Put `fredkey.txt` in that folder, next to `location.txt` and `wx.txt`.
+4. Put `fredkey.txt` in that folder, next to `location.txt`.
 5. Eject the card, put it back in the reader if you took it out, open the app and press **OK** to update.
 
 Keep your key to yourself. It's stored as plain text on the card, so remove the file before lending the card to anyone.
