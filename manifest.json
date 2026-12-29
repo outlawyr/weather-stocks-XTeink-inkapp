@@ -1,0 +1,11 @@
+{
+  "app_id": "wxmarket",
+  "display_name": "Weather-Stock",
+  "version": "0.5.0",
+  "author": "outlawyr",
+  "description": "Screensaver with local weather and a one-month S&P 500 chart, updated every two hours.",
+  "entry": "index.lua",
+  "api": "2.26",
+  "permissions": ["net"],
+  "lockscreen": { "enabled": true, "entry": "lockscreen.lua", "interval_sec": 3600, "net": true }
+}

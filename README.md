@@ -1,8 +1,8 @@
 # weather-stocks-XTeink-inkapp
 XTeink inkapp that displays weather and S&amp;P500 as screensaver. Tested on XTeink X4 Classic
-# Weather + S&P for the XTeink X4
+# Weather-Stock for the XTeink X4
 
-A lock screen app for XTeink X4 e-readers. It shows the local weather and a one-month S&P 500 chart, and updates three times a day to save battery.
+A lock screen app for XTeink X4 e-readers. It shows the local weather and a one-month S&P 500 chart, and updates every two hours.
 
 Tested on the X4 Classic with the stock firmware.
 
@@ -11,20 +11,31 @@ Tested on the X4 Classic with the stock firmware.
 - **Weather:** current conditions and a three-day forecast for the place you choose, from [Open-Meteo](https://open-meteo.com). No account needed.
 - **S&P 500:** the latest close, the day and month change, and a one-month chart, from the St. Louis Fed's [FRED](https://fred.stlouisfed.org) data service. This needs a free FRED API key (see below).
 
-The app goes online around 6 AM, 1 PM and 8 PM. If a download fails, it tries again at the next hourly wake, up to three times.
+The app goes online every two hours, around the clock. If a download fails, it tries again at the next hourly wake. The S&P 500 figures are daily closes, so the chart changes once per trading day, in the evening.
+
+## Where to find things on the X4 Classic
+
+Both are on the reader's home screen:
+
+- **Folder:** where you find the installable file, `weather-stock-0.5.0.xtapp`, after copying it to the card.
+- **InkApp:** where you find the app, **Weather-Stock**, once it's installed.
 
 ## Install
 
-1. Download `weather-market0.4.0.xtapp` from the [Releases](../../releases) page. If Windows saves it as `.bin`, rename it back to `weather-market0.4.0.xtapp`.
+1. Download `weather-stock-0.5.0.xtapp` from the [Releases](../../releases) page. If Windows saves it as `.bin`, rename it back to `weather-stock-0.5.0.xtapp`.
 2. Get the reader's microSD card onto your computer, either way:
    - **USB:** connect the reader with a USB cable and put it in USB mode.
    - **Card reader:** turn off the reader, take out the microSD card and put it in a card reader on your computer.
 3. Copy the file to the top level of the card. Don't put it inside the `XTApps` folder.
 4. Eject the card in Windows. Then exit USB mode, or put the card back in the reader and turn it on.
-5. On the reader's main page, open **Folder**, find `weather-market.xtapp` and open it to install it.
-6. Open **Weather + S&P** from the **InkApp** section on the main page. The first time, it shows how to set your location. Opening it also creates the folder `XTApps/wxmarket/files` on the card, where your settings files go.
+5. On the reader's home screen, open **Folder**, find `weather-stock-0.5.0.xtapp` and open it to install it.
+6. Open **Weather-Stock** from **InkApp** on the home screen. The first time, it shows how to set your location. Opening it also creates the folder `XTApps/wxmarket/files` on the card, where your settings files go.
 
 To add the settings files below, get the card onto your computer the same way as in step 2.
+
+### Updating from an older version
+
+Install the new file the same way. It replaces the old app, including one named "Weather + S&P," and keeps your `location.txt` and `fredkey.txt`. Then open the app and check that the screensaver is still on. You can delete older `.xtapp` files from the card.
 
 ## Set your location
 
@@ -88,7 +99,7 @@ If an older version doesn't go away after updating, leave the InkApp section and
 
 ## Battery
 
-The reader wakes briefly every hour while the screensaver is on, but the app only goes online at the three update times, or after you change `location.txt`.
+The reader wakes briefly every hour while the screensaver is on, but the app only goes online every two hours, or after you change `location.txt`.
 
 ## Build from source
 
@@ -96,9 +107,9 @@ You only need this to change the app. It needs Python 3 with the `cryptography` 
 
 1. Edit the files in `src/`: `core.lua` (data, schedule and drawing), `app.lua` (the app) and `lock.lua` (the lock screen).
 2. Run `python bundle.py`. It builds `index.lua` and `lockscreen.lua`, which each get a copy of `core.lua`.
-3. Run `python pack.py`. It writes `dist/weather-market.xtapp`.
+3. Run `python pack.py`. It writes `dist/weather-stock-0.5.0.xtapp`, using the version number in `manifest.json`.
 
-The package format and the reader's public key come from the community's reverse engineering of the firmware, in [kycube/x4pro-emu](https://github.com/kycube/x4pro-emu) and [omer-faruq-xteink/touch-licorice-apps](https://github.com/omer-faruq-xteink/touch-licorice-apps), both MIT licensed.
+The package format and the reader's public key come from the community's reverse engineering of the firmware, in [kycube/x4pro-emu](https://github.com/kycube/x4pro-emu) and [omer-faruq-xteink/touch-licorice-apps](https://github.com/omer-faruq-xteink/touch-licorice-apps), both MIT licensed. Their packing tools are in `tools/`, with their licenses.
 
 ## Credits
 
